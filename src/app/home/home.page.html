@@ -1,20 +1,38 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
+
+  <ion-header>
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title>Wakeup App</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-content class="ion-padding">
+    <ion-button color="danger" *ngIf="alarmActive" (click)="stopAlarm()">
+      Stop Alarm
+    </ion-button>
+
+    <ion-datetime-button datetime="datetime"></ion-datetime-button>
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="datetime" (ionChange)="onTimeChange($event)" hour-cycle="h23"></ion-datetime>
+      </ng-template>
+    </ion-modal>
+
+    <p>Hello v8</p>
+
+    <ion-button class="center_btn" size="default" (click)="setAlarm2()">
+      Set Alarm
+    </ion-button>
+    <ion-list class="m_t_1">
+      <ion-item *ngFor="let alarm of alarms">
+        <ion-label>
+          Alarm at  {{ formatTime(alarm.time) }} on {{ formatDate(alarm.time) }}
+        </ion-label>
+
+      </ion-item>
+    </ion-list>
+
+  </ion-content>
+
+
 </ion-content>
